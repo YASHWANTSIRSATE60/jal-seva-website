@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>सिंचाई जल कैलकुलेटर</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 text-gray-800 font-sans">
+
+  <!-- Header/Navbar -->
+  <nav class="bg-blue-700 text-white p-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">कृषि जल सेवा</h1>
+    <div class="space-x-4">
+      <a href="index.html" class="hover:underline">होम</a>
+      <a href="calculator.html" class="hover:underline font-bold underline">कैलकुलेटर</a>
+    </div>
+  </nav>
+
+  <!-- Page Title -->
+  <header class="bg-blue-100 text-center py-6 shadow-inner">
+    <h2 class="text-3xl font-bold text-blue-800">💧 सिंचाई जल कैलकुलेटर</h2>
+    <p class="text-gray-700 mt-2">जानिए अपने खेत के लिए प्रतिदिन कितने पानी की आवश्यकता है।</p>
+  </header>
+
+  <!-- Form -->
+  <main class="p-6 max-w-xl mx-auto bg-white shadow-md mt-8 rounded-lg">
+    <form id="waterForm" class="space-y-4">
+
+      <div>
+        <label class="block font-semibold mb-1">खेत का क्षेत्रफल (वर्ग मीटर):</label>
+        <input type="number" id="area" class="w-full p-2 border rounded" required min="1">
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">फसल का प्रकार:</label>
+        <select id="crop" class="w-full p-2 border rounded">
+          <option value="4">धान (4 लीटर/म²)</option>
+          <option value="2.5">गेहूं (2.5 लीटर/म²)</option>
+          <option value="1.5">चना (1.5 लीटर/म²)</option>
+          <option value="3">मक्का (3 लीटर/म²)</option>
+          <option value="2">सब्जियाँ (2 लीटर/म²)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">मौसम:</label>
+        <select id="season" class="w-full p-2 border rounded">
+          <option value="1.2">गर्मी</option>
+          <option value="0.8">सर्दी</option>
+          <option value="0.6">मानसून</option>
+        </select>
+      </div>
+
+      <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+        गणना करें
+      </button>
+    </form>
+
+    <!-- RESULT Section -->
+    <div id="result" class="mt-6 text-xl font-bold text-green-700 hidden bg-green-100 p-4 rounded"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-800 text-white p-4 text-center mt-10">
+    © 2025 कृषि जल सेवा | सभी अधिकार सुरक्षित
+  </footer>
+
+  <!-- JavaScript Logic -->
+  <script>
+    document.getElementById('waterForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const area = parseFloat(document.getElementById('area').value);
+      const crop = parseFloat(document.getElementById('crop').value);
+      const season = parseFloat(document.getElementById('season').value);
+
+      if (isNaN(area) || isNaN(crop) || isNaN(season)) {
+        document.getElementById('result').textContent = 'कृपया सभी फ़ील्ड सही से भरें।';
+        document.getElementById('result').classList.remove('hidden');
+        return;
+      }
+
+      const totalWater = area * crop * season;
+
+      document.getElementById('result').textContent =
+        आपके खेत के लिए प्रतिदिन लगभग ${totalWater.toFixed(2)} लीटर पानी की आवश्यकता है।;
+
+      document.getElementById('result').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
