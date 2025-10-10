@@ -3,45 +3,48 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>कृषि जल कैलकुलेटर — Hosting-ready</title>
-  <!-- Tailwind CDN (for quick hosting-ready UI) -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>कृषि जल कैलकुलेटर | कृषि जल सेवा</title>
+  <meta name="description" content="फसल, मिट्टी, क्षेत्रफल और वर्षा के आधार पर सिंचाई के लिए आवश्यक जल की सटीक गणना करें।" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <meta name="description" content="कृषि जल कैलकुलेटर — फसल, मिट्टी, क्षेत्रफल और वर्षा के आधार पर सिंचाई पानी की आवश्यकता निकालें।" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* small custom styles for number badges in steps */
-    .step-badge{width:36px;height:36px;border-radius:9999px;background:#16a34a;color:white;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
-    /* result big number */
+    .step-badge{width:36px;height:36px;border-radius:9999px;background:#16a34a;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
     .big-num{font-size:2.25rem;font-weight:800}
   </style>
 </head>
+
 <body class="bg-gradient-to-br from-emerald-50 to-emerald-100 text-emerald-900 min-h-screen">
-    <nav class="bg-blue-700 text-white p-4 shadow flex justify-between items-center">
+
+  <!-- ✅ Navbar (reuse from your site) -->
+  <nav class="bg-blue-700 text-white p-4 shadow flex justify-between items-center">
     <h1 class="text-2xl font-bold">कृषि जल सेवा</h1>
-    <div class="space-x-4">
+    <div class="space-x-4 text-sm">
       <a href="index.html" class="hover:underline">होम</a>
       <a href="tips.html" class="hover:underline">जल सुझाव</a>
-      <a href="calculator.html" class="hover:underline">कैलकुलेटर</a>
+      <a href="calculator.html" class="underline font-semibold">कैलकुलेटर</a>
       <a href="schemes.html" class="hover:underline">योजनाएँ</a>
       <a href="contact.html" class="hover:underline">संपर्क</a>
     </div>
   </nav>
 
+  <!-- ✅ Main Content -->
   <main class="max-w-6xl mx-auto mt-8 p-6">
     <header class="bg-white rounded-2xl p-6 shadow-md text-center">
-      <h2 class="text-2xl font-extrabold mb-2 flex items-center justify-center gap-3"><i class="fas fa-water"></i> कृषि जल कैलकुलेटर</h2>
-      <p class="text-sm text-emerald-700/90">फसल, मिट्टी, क्षेत्रफल, मौसम और हाल की वर्षा के आधार पर दैनिक सिंचाई जरूरतें जानें — परिणाम लीटर और घन मीटर दोनों में दिखेंगे।</p>
+      <h2 class="text-2xl font-extrabold mb-2 flex items-center justify-center gap-3">
+        <i class="fas fa-water"></i> कृषि जल कैलकुलेटर
+      </h2>
+      <p class="text-sm text-emerald-700/90">फसल, मिट्टी, क्षेत्रफल और वर्षा के आधार पर दैनिक सिंचाई आवश्यकता जानें।</p>
     </header>
 
-    <section id="calculator" class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-      <!-- Form -->
-      <div class="bg-white p-6 rounded-2xl shadow-md">
-        <h3 class="text-lg font-semibold mb-4 flex items-center gap-3"><i class="fas fa-edit"></i> खेत का विवरण भरें</h3>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+      <!-- 🧾 Form Section -->
+      <div class="bg-white p-6 rounded-2xl shadow-md space-y-4">
+        <h3 class="text-lg font-semibold mb-2"><i class="fas fa-edit mr-2"></i> खेत का विवरण</h3>
 
-        <form id="irrigation-form" class="space-y-4">
+        <form id="calc-form" class="space-y-4">
           <div>
-            <label class="block mb-2 font-medium">फसल का प्रकार</label>
-            <select id="crop-type" class="w-full border rounded-lg p-2" aria-label="फसल का प्रकार">
+            <label class="block mb-1 font-medium">फसल का प्रकार</label>
+            <select id="crop" class="w-full border rounded-lg p-2">
               <option value="wheat">गेहूं</option>
               <option value="rice">धान</option>
               <option value="corn">मक्का</option>
@@ -54,10 +57,10 @@
           </div>
 
           <div>
-            <label class="block mb-2 font-medium">खेत का क्षेत्रफल</label>
+            <label class="block mb-1 font-medium">खेत का क्षेत्रफल</label>
             <div class="flex gap-2">
-              <input id="field-area" type="number" min="0.01" step="0.01" value="1" class="w-full border rounded-lg p-2" aria-label="क्षेत्रफल" />
-              <select id="area-unit" class="w-32 border rounded-lg p-2" aria-label="क्षेत्र इकाई">
+              <input id="area" type="number" value="1" min="0.01" step="0.01" class="w-full border rounded-lg p-2">
+              <select id="unit" class="w-32 border rounded-lg p-2">
                 <option value="acre">एकड़</option>
                 <option value="hectare">हेक्टेयर</option>
               </select>
@@ -65,22 +68,21 @@
           </div>
 
           <div>
-            <label class="block mb-2 font-medium">मिट्टी का प्रकार</label>
-            <select id="soil-type" class="w-full border rounded-lg p-2">
-              <option value="sandy">बलुई मिट्टी</option>
-              <option value="loamy">दोमट मिट्टी</option>
-              <option value="clay">चिकनी मिट्टी</option>
+            <label class="block mb-1 font-medium">मिट्टी का प्रकार</label>
+            <select id="soil" class="w-full border rounded-lg p-2">
+              <option value="sandy">बलुई</option>
+              <option value="loamy">दोमट</option>
+              <option value="clay">चिकनी</option>
             </select>
           </div>
 
           <div>
-            <label class="block mb-2 font-medium">पिछले 7 दिनों की कुल वर्षा (मिमी)</label>
-            <input id="rainfall" type="number" min="0" step="0.1" value="0" class="w-full border rounded-lg p-2" />
-            <p class="text-xs text-slate-600 mt-1">नोट: 1 मिमी वर्षा = 1 लीटर प्रति वर्ग मीटर। 1 हेक्टेयर = 10,000 m²; 1 एकड़ ≈ 4,046.86 m².</p>
+            <label class="block mb-1 font-medium">पिछले 7 दिनों की वर्षा (मिमी)</label>
+            <input id="rain" type="number" min="0" step="0.1" value="0" class="w-full border rounded-lg p-2">
           </div>
 
           <div>
-            <label class="block mb-2 font-medium">मौसम</label>
+            <label class="block mb-1 font-medium">मौसम</label>
             <select id="season" class="w-full border rounded-lg p-2">
               <option value="summer">गर्मी</option>
               <option value="winter">सर्दी</option>
@@ -88,218 +90,70 @@
             </select>
           </div>
 
-          <div class="flex gap-3">
-            <button type="button" id="calculate-btn" class="flex-1 bg-emerald-600 text-white p-3 rounded-lg font-semibold hover:shadow"> <i class="fas fa-calculator mr-2"></i> गणना करें</button>
-            <button type="button" id="save-btn" class="w-36 bg-slate-100 border p-3 rounded-lg">💾 सहेजें</button>
-          </div>
-
-          <div>
-            <label class="inline-flex items-center gap-2"><input id="auto-calc" type="checkbox" class="rounded" /> <span>पृष्ठ लोड पर स्वतः गणना करें</span></label>
-          </div>
+          <button type="button" id="calc-btn" class="w-full bg-emerald-600 text-white p-3 rounded-lg font-semibold hover:bg-emerald-700">
+            <i class="fas fa-calculator mr-2"></i> गणना करें
+          </button>
         </form>
 
-        <div class="mt-6 bg-emerald-50 p-4 rounded-lg">
+        <div class="mt-4 bg-emerald-50 p-3 rounded-lg text-sm">
           <h4 class="font-semibold mb-2">सिंचाई के आसान चरण</h4>
-          <ol class="space-y-3">
-            <li class="flex items-start gap-3"><span class="step-badge">1</span> फसल और मिट्टी की पहचान करें</li>
-            <li class="flex items-start gap-3"><span class="step-badge">2</span> कैलकुलेटर से पानी की आवश्यकता निकालें</li>
-            <li class="flex items-start gap-3"><span class="step-badge">3</span> ड्रिप/माइक्रो-सिंक होने पर उसे प्राथमिकता दें</li>
-            <li class="flex items-start gap-3"><span class="step-badge">4</span> मिट्टी में नमी नियमित जाँचें</li>
+          <ol class="space-y-2">
+            <li class="flex items-start gap-3"><span class="step-badge">1</span> फसल व मिट्टी चुनें</li>
+            <li class="flex items-start gap-3"><span class="step-badge">2</span> डेटा भरें और गणना करें</li>
+            <li class="flex items-start gap-3"><span class="step-badge">3</span> परिणाम अनुसार सिंचाई करें</li>
           </ol>
         </div>
       </div>
 
-      <!-- Result -->
-      <div class="bg-white p-6 rounded-2xl shadow-md">
-        <h3 class="text-lg font-semibold mb-4 flex items-center gap-3"><i class="fas fa-clipboard-check"></i> सिंचाई सिफारिश</h3>
-
-        <div class="text-center">
-          <div class="big-num text-amber-600" id="water-result">--</div>
-          <div class="text-sm text-slate-600 mt-1" id="result-unit">लीटर प्रति दिन</div>
-          <div class="mt-3 text-slate-700" id="result-details">खेत का विवरण भरकर सिफारिश प्राप्त करें।</div>
-        </div>
-
-        <dl class="mt-6 grid grid-cols-1 gap-3">
-          <div class="p-3 border rounded-lg">
-            <dt class="text-sm font-medium">मोटी जानकारी</dt>
-            <dd class="text-xs text-slate-600 mt-1" id="summary">---</dd>
-          </div>
-          <div class="p-3 border rounded-lg">
-            <dt class="text-sm font-medium">पानी बचाने के सुझाव</dt>
-            <dd class="text-xs text-slate-600 mt-1">
-              • सुबह जल्दी या शाम को पानी दें।<br>• ड्रिप सिंचाई का उपयोग करें।<br>• लीक की नियमित जाँच करें।<br>• जैविक पदार्थ मिलाकर मिट्टी में नमी बढ़ाएँ।
-            </dd>
-          </div>
-        </dl>
-
-        <div class="mt-6 text-right text-xs text-slate-500">कैलकुलेशन सही संकेतक हैं — स्थानीय सलाह के लिए कृषि अधिकारी से संपर्क करें।</div>
+      <!-- 💧 Result Section -->
+      <div class="bg-white p-6 rounded-2xl shadow-md text-center">
+        <h3 class="text-lg font-semibold mb-3"><i class="fas fa-clipboard-check mr-2"></i> परिणाम</h3>
+        <div class="big-num text-amber-600" id="result">--</div>
+        <div id="unit-text" class="text-sm text-slate-600">ली./दिन</div>
+        <p id="desc" class="mt-3 text-slate-700">खेत का विवरण भरकर परिणाम प्राप्त करें।</p>
       </div>
     </section>
 
-    <section id="tips" class="mt-8 bg-white p-6 rounded-2xl shadow-md">
-      <h4 class="font-semibold mb-3"><i class="fas fa-lightbulb"></i> अतिरिक्त टिप्स</h4>
-      <ul class="list-disc ml-6 text-sm text-slate-700">
-        <li>क्षेत्रफल यूनिट के आधार पर परिणाम स्वतः परिवर्तित होते हैं।</li>
-        <li>वर्षा समायोजन: यह सरल अनुमान है — 1 मिमी वर्षा = 1 लीटर/म² ।</li>
-        <li>यदि आप चाहें तो मैं Open-Meteo या किसी अन्य मुफ्त API से वर्षा ऑटो-फेच करके जोड़ सकता/सकती हूँ।</li>
-      </ul>
-    </section>
-
-    <footer id="contact" class="mt-8 text-center text-sm text-slate-600">
-      किसान हेल्पलाइन: <strong>1551</strong> • © <span id="year">2025</span> कृषि जल सेवा
+    <footer class="mt-8 text-center text-sm text-slate-600">
+      किसान हेल्पलाइन: <strong>1551</strong> • © <span id="year"></span> कृषि जल सेवा
     </footer>
   </main>
 
+  <!-- ✅ Script -->
   <script>
-    // Constants (carefully calculated):
-    // 1 mm rain = 1 liter per m^2.
-    // 1 hectare = 10,000 m^2 => 1 mm over hectare = 10,000 liters.
-    // 1 acre = 4,046.8564224 m^2 => 1 mm over acre ≈ 4,046.8564224 liters.
-    const LITERS_PER_MM_PER_M2 = 1; // 1 mm -> 1 L/m2
-    const M2_PER_HECTARE = 10000;
-    const M2_PER_ACRE = 4046.8564224;
+    const crops = { wheat:2500, rice:5000, corn:3500, sugarcane:4500, cotton:3000, vegetables:4000, pulses:2000, oilseeds:2800 };
+    const soilFactor = { sandy:1.2, loamy:1.0, clay:0.8 };
+    const seasonFactor = { summer:1.3, winter:0.8, rainy:0.7 };
+    const M2_PER_ACRE=4046.86, M2_PER_HECTARE=10000;
 
-    const cropWaterNeeds = {
-      wheat: 2500,
-      rice: 5000,
-      corn: 3500,
-      sugarcane: 4500,
-      cotton: 3000,
-      vegetables: 4000,
-      pulses: 2000,
-      oilseeds: 2800
-    };
+    document.getElementById("calc-btn").addEventListener("click", ()=>{
+      const crop=document.getElementById("crop").value;
+      let area=parseFloat(document.getElementById("area").value)||0;
+      const unit=document.getElementById("unit").value;
+      const soil=document.getElementById("soil").value;
+      const rain=parseFloat(document.getElementById("rain").value)||0;
+      const season=document.getElementById("season").value;
 
-    const soilMultipliers = { sandy: 1.2, loamy: 1.0, clay: 0.8 };
-    const seasonMultipliers = { summer: 1.3, winter: 0.8, rainy: 0.7 };
+      // convert hectare to acre
+      if(unit==="hectare") area*=2.47105;
 
-    // Elements
-    const calculateBtn = document.getElementById('calculate-btn');
-    const saveBtn = document.getElementById('save-btn');
-    const autoCalc = document.getElementById('auto-calc');
+      let base=crops[crop]||3000;
+      let need=base*area*soilFactor[soil]*seasonFactor[season];
 
-    function getInputs() {
-      const cropType = document.getElementById('crop-type').value;
-      let fieldArea = parseFloat(document.getElementById('field-area').value) || 0;
-      const areaUnit = document.getElementById('area-unit').value;
-      const soilType = document.getElementById('soil-type').value;
-      const rainfall = parseFloat(document.getElementById('rainfall').value) || 0; // mm over last 7 days (total)
-      const season = document.getElementById('season').value;
+      const rainLiters=(rain*M2_PER_ACRE*area)/7; // weekly mm to L/day
+      need=Math.max(0,need-rainLiters);
 
-      // normalize area to acres internally
-      if (areaUnit === 'hectare') {
-        fieldArea = fieldArea * 2.4710538146717; // 1 hectare = 2.4710538146717 acres
-      }
+      const liters=Math.round(need);
+      const m3=(liters/1000).toFixed(2);
 
-      return { cropType, fieldArea, soilType, rainfall, season, areaUnit };
-    }
-
-    function calculate() {
-      const { cropType, fieldArea, soilType, rainfall, season, areaUnit } = getInputs();
-
-      // Base need: (liters per acre per day) * acres
-      const basePerAcrePerDay = cropWaterNeeds[cropType] || 3000;
-      let waterNeed = basePerAcrePerDay * fieldArea * (soilMultipliers[soilType] || 1) * (seasonMultipliers[season] || 1);
-
-      // Rainfall adjustment: user provides last 7 days total mm.
-      // Convert rainfall mm to liters supplied to the field over the week, then average per day.
-      // 1 mm over 1 m^2 = 1 L. So for area in acres, conversion uses m2 per acre.
-      const litersFromRainOver7Days_per_acre = rainfall * M2_PER_ACRE * LITERS_PER_MM_PER_M2; // total liters over 7 days per acre
-      const litersFromRainPerDay_per_acre = litersFromRainOver7Days_per_acre / 7.0;
-
-      // Since waterNeed is already in liters/day for total area (because basePerAcrePerDay * fieldArea),
-      // we subtract rainfall contribution scaled to the total area.
-      const rainfallContributionPerDay_total = litersFromRainPerDay_per_acre * fieldArea;
-      waterNeed = Math.max(0, waterNeed - rainfallContributionPerDay_total);
-
-      // Prepare display values
-      const waterNeedLitersPerDay = waterNeed; // liters/day (total for the entered area)
-      const waterNeedM3PerDay = waterNeedLitersPerDay / 1000.0; // cubic meters/day
-
-      // Also show per-acre and per-hectare values for reference
-      const perAcre_lpd = fieldArea > 0 ? (waterNeedLitersPerDay / fieldArea) : 0;
-      const perHectare_lpd = perAcre_lpd * (M2_PER_ACRE / M2_PER_HECTARE); // convert acre->hectare
-
-      // Update UI
-      document.getElementById('water-result').textContent = Math.round(waterNeedLitersPerDay).toLocaleString('en-IN');
-      const unitText = `${Math.round(waterNeedLitersPerDay).toLocaleString('en-IN')} ली./दिन • ${waterNeedM3PerDay.toFixed(2)} म³/दिन`;
-      document.getElementById('result-unit').textContent = unitText;
-
-      const cropHindi = getCropNameHindi(cropType);
-      let details = `${cropHindi} के ${formatArea(fieldArea, areaUnit)} खेत के लिए अनुमानित पानी की आवश्यकता है: <strong>${Math.round(waterNeedLitersPerDay).toLocaleString('en-IN')} लीटर/दिन</strong>.`;
-      if (rainfall > 0) {
-        details += ` पिछले 7 दिनों की कुल वर्षा ${rainfall} मिमी को ध्यान में रखा गया है।`;
-      }
-      details += `
-      मिट्टी और मौसम के अनुसार समायोजन लागू किया गया है।`;
-      document.getElementById('result-details').innerHTML = details;
-
-      const summary = `प्रति एकड़: ${Math.round(perAcre_lpd).toLocaleString('en-IN')} ली./दिन • प्रति हे.: ${Math.round(perHectare_lpd).toLocaleString('en-IN')} ली./दिन`;
-      document.getElementById('summary').textContent = summary;
-
-      // Return an object for potential saving
-      return {
-        timestamp: new Date().toISOString(), cropType, fieldAreaAcres: fieldArea, areaUnit, waterNeedLitersPerDay, waterNeedM3PerDay, perAcre_lpd, perHectare_lpd
-      };
-    }
-
-    function formatArea(acres, selectedUnit) {
-      if (selectedUnit === 'hectare') {
-        const hectares = acres / 2.4710538146717;
-        return `${hectares.toFixed(2)} हेक्टेयर (${acres.toFixed(2)} एकड़)`;
-      }
-      return `${acres.toFixed(2)} एकड़`;
-    }
-
-    // Helpers
-    function getCropNameHindi(cropType) {
-      const map = { wheat: 'गेहूं', rice: 'धान', corn: 'मक्का', sugarcane: 'गन्ना', cotton: 'कपास', vegetables: 'सब्जियां', pulses: 'दलहन', oilseeds: 'तिलहन' };
-      return map[cropType] || cropType;
-    }
-
-    // Save to localStorage
-    saveBtn.addEventListener('click', function() {
-      const data = calculate();
-      let history = JSON.parse(localStorage.getItem('irrigation_history') || '[]');
-      history.unshift(data);
-      if (history.length > 20) history = history.slice(0,20);
-      localStorage.setItem('irrigation_history', JSON.stringify(history));
-      saveBtn.textContent = '✅ सहेजा गया';
-      setTimeout(()=> saveBtn.innerHTML = '💾 सहेजें', 1200);
+      document.getElementById("result").textContent=liters.toLocaleString('en-IN');
+      document.getElementById("unit-text").textContent=`${liters.toLocaleString('en-IN')} ली./दिन • ${m3} म³/दिन`;
+      document.getElementById("desc").innerHTML=`${getHindi(crop)} के ${area.toFixed(2)} एकड़ खेत के लिए आवश्यक पानी: <strong>${liters.toLocaleString('en-IN')} लीटर/दिन</strong>`;
     });
 
-    calculateBtn.addEventListener('click', calculate);
+    const getHindi=(c)=>({wheat:"गेहूं",rice:"धान",corn:"मक्का",sugarcane:"गन्ना",cotton:"कपास",vegetables:"सब्जियां",pulses:"दलहन",oilseeds:"तिलहन"}[c]||c);
 
-    // Auto-calc on load if checked or default
-    window.addEventListener('DOMContentLoaded', function() {
-      document.getElementById('year').textContent = new Date().getFullYear();
-      const saved = JSON.parse(localStorage.getItem('irrigation_saved_inputs') || 'null');
-      if (saved) {
-        document.getElementById('crop-type').value = saved.cropType;
-        document.getElementById('field-area').value = saved.fieldAreaInput;
-        document.getElementById('area-unit').value = saved.areaUnit;
-        document.getElementById('soil-type').value = saved.soilType;
-        document.getElementById('rainfall').value = saved.rainfall;
-        document.getElementById('season').value = saved.season;
-      }
-
-      if (autoCalc.checked) calculate();
-    });
-
-    // Save inputs automatically when changed (lightweight UX)
-    ['crop-type','field-area','area-unit','soil-type','rainfall','season'].forEach(id => {
-      document.getElementById(id).addEventListener('change', () => {
-        const inputs = getInputs();
-        // store the raw input with the selected unit so UX restores correctly
-        const toSave = { cropType: inputs.cropType, fieldAreaInput: document.getElementById('field-area').value, areaUnit: document.getElementById('area-unit').value, soilType: inputs.soilType, rainfall: inputs.rainfall, season: inputs.season };
-        localStorage.setItem('irrigation_saved_inputs', JSON.stringify(toSave));
-      });
-    });
-
-    // Accessibility: allow Enter key to trigger calculate when focused in form
-    document.getElementById('irrigation-form').addEventListener('keypress', function(e){ if(e.key === 'Enter'){ e.preventDefault(); calculate(); } });
-
+    document.getElementById("year").textContent=new Date().getFullYear();
   </script>
 </body>
 </html>
-
