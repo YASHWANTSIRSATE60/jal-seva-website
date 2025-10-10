@@ -1,92 +1,463 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <title>सिंचाई जल कैलकुलेटर</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कृषि जल कैलकुलेटर - सिंचाई जल गणना</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Nirmala UI', 'Mangal', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e6f7e9, #c8e6c9);
+            color: #2e7d32;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .calculator-form {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #4caf50;
+        }
+        
+        .calculator-form h2 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #c8e6c9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #388e3c;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #c8e6c9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .form-control:focus {
+            border-color: #4caf50;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to right, #1b5e20, #388e3c);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calculator-result {
+            background: #f1f8e9;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 5px solid #ff9800;
+        }
+        
+        .calculator-result h2 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #c8e6c9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .result-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff9800;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .result-details {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .tips {
+            margin-top: 25px;
+            text-align: left;
+        }
+        
+        .tips h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tips ul {
+            list-style-type: none;
+        }
+        
+        .tips li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #c8e6c9;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .tips li:last-child {
+            border-bottom: none;
+        }
+        
+        .tips i {
+            color: #4caf50;
+            margin-top: 3px;
+        }
+        
+        .step-by-step {
+            margin-top: 30px;
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .step-by-step h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .step {
+            margin-bottom: 15px;
+            padding-left: 40px;
+            position: relative;
+        }
+        
+        .step:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background-color: #4caf50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .step:nth-child(2):before { content: "1"; }
+        .step:nth-child(3):before { content: "2"; }
+        .step:nth-child(4):before { content: "3"; }
+        .step:nth-child(5):before { content: "4"; }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2e7d32;
+            color: white;
+            margin-top: 20px;
+        }
+        
+        .highlight {
+            background: #fff9c4;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
 </head>
-<body class="bg-blue-50 text-gray-800 font-sans">
-
-  <!-- Header/Navbar -->
-  <nav class="bg-blue-700 text-white p-4 flex justify-between items-center">
-    <h1 class="text-2xl font-bold">कृषि जल सेवा</h1>
-    <div class="space-x-4">
-      <a href="index.html" class="hover:underline">होम</a>
-      <a href="calculator.html" class="hover:underline font-bold underline">कैलकुलेटर</a>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tint"></i> कृषि जल कैलकुलेटर</h1>
+            <p>अपनी फसलों के लिए सही मात्रा में सिंचाई जल की गणना करें और पानी की बचत करें</p>
+        </header>
+        
+        <div class="calculator-container">
+            <div class="calculator-form">
+                <h2><i class="fas fa-edit"></i> अपने खेत का विवरण दर्ज करें</h2>
+                <form id="irrigation-form">
+                    <div class="form-group">
+                        <label for="crop-type"><i class="fas fa-seedling"></i> फसल का प्रकार</label>
+                        <select id="crop-type" class="form-control">
+                            <option value="wheat">गेहूं</option>
+                            <option value="rice">धान</option>
+                            <option value="corn">मक्का</option>
+                            <option value="sugarcane">गन्ना</option>
+                            <option value="cotton">कपास</option>
+                            <option value="vegetables">सब्जियां</option>
+                            <option value="pulses">दलहन</option>
+                            <option value="oilseeds">तिलहन</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="field-area"><i class="fas fa-ruler-combined"></i> खेत का क्षेत्रफल (एकड़)</label>
+                        <input type="number" id="field-area" class="form-control" min="0.1" step="0.1" value="1" placeholder="जैसे: 2.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="soil-type"><i class="fas fa-mountain"></i> मिट्टी का प्रकार</label>
+                        <select id="soil-type" class="form-control">
+                            <option value="sandy">बलुई मिट्टी</option>
+                            <option value="loamy">दोमट मिट्टी</option>
+                            <option value="clay">चिकनी मिट्टी</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rainfall"><i class="fas fa-cloud-rain"></i> पिछले 7 दिनों की वर्षा (मिमी)</label>
+                        <input type="number" id="rainfall" class="form-control" min="0" value="0" placeholder="जैसे: 20">
+                    </div>
+                    <div class="form-group">
+                        <label for="season"><i class="fas fa-sun"></i> मौसम</label>
+                        <select id="season" class="form-control">
+                            <option value="summer">गर्मी</option>
+                            <option value="winter">सर्दी</option>
+                            <option value="rainy">बरसात</option>
+                        </select>
+                    </div>
+                    <button type="button" id="calculate-btn" class="btn">
+                        <i class="fas fa-calculator"></i> पानी की जरूरत की गणना करें
+                    </button>
+                </form>
+                
+                <div class="step-by-step">
+                    <h3><i class="fas fa-list-ol"></i> सिंचाई के आसान चरण</h3>
+                    <div class="step">अपनी फसल और मिट्टी के प्रकार की पहचान करें</div>
+                    <div class="step">कैलकुलेटर का उपयोग करके सही पानी की मात्रा निर्धारित करें</div>
+                    <div class="step">सही समय पर और सही तरीके से सिंचाई करें</div>
+                    <div class="step">नियमित रूप से मिट्टी की नमी की जांच करें</div>
+                </div>
+            </div>
+            
+            <div class="calculator-result">
+                <h2><i class="fas fa-clipboard-check"></i> सिंचाई सिफारिश</h2>
+                <div class="result-value" id="water-result">--</div>
+                <p id="result-unit" style="color: #666; margin-bottom: 20px;">लीटर पानी प्रतिदिन</p>
+                
+                <div class="result-details">
+                    <p id="result-details">व्यक्तिगत सिंचाई सिफारिशें प्राप्त करने के लिए अपने खेत का विवरण दर्ज करें</p>
+                </div>
+                
+                <div class="tips">
+                    <h3><i class="fas fa-lightbulb"></i> पानी बचाने के टिप्स</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>वाष्पीकरण कम करने के लिए <span class="highlight">सुबह जल्दी या शाम</span> को पानी दें</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>अधिक पानी वाली फसलों के लिए <span class="highlight">ड्रिप सिंचाई</span> का उपयोग करें</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>सिंचाई प्रणाली में <span class="highlight">लीक की नियमित जांच</span> करें</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>मिट्टी में <span class="highlight">जैविक खाद</span> डालें जो नमी बनाए रखे</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>कृषि जल कैलकुलेटर • किसान हेल्पलाइन: <strong>1551</strong> • © 2023 कृषि और किसान कल्याण मंत्रालय</p>
+        </footer>
     </div>
-  </nav>
 
-  <!-- Page Title -->
-  <header class="bg-blue-100 text-center py-6 shadow-inner">
-    <h2 class="text-3xl font-bold text-blue-800">💧 सिंचाई जल कैलकुलेटर</h2>
-    <p class="text-gray-700 mt-2">जानिए अपने खेत के लिए प्रतिदिन कितने पानी की आवश्यकता है।</p>
-  </header>
+    <script>
+        // Irrigation Calculator
+        const calculateBtn = document.getElementById('calculate-btn');
+        const waterResult = document.getElementById('water-result');
+        const resultDetails = document.getElementById('result-details');
+        const resultUnit = document.getElementById('result-unit');
 
-  <!-- Form -->
-  <main class="p-6 max-w-xl mx-auto bg-white shadow-md mt-8 rounded-lg">
-    <form id="waterForm" class="space-y-4">
+        calculateBtn.addEventListener('click', function() {
+            const cropType = document.getElementById('crop-type').value;
+            const fieldArea = parseFloat(document.getElementById('field-area').value);
+            const soilType = document.getElementById('soil-type').value;
+            const rainfall = parseFloat(document.getElementById('rainfall').value);
+            const season = document.getElementById('season').value;
+            
+            // Base water requirements (liters per acre per day)
+            const cropWaterNeeds = {
+                wheat: 2500,
+                rice: 5000,
+                corn: 3500,
+                sugarcane: 4500,
+                cotton: 3000,
+                vegetables: 4000,
+                pulses: 2000,
+                oilseeds: 2800
+            };
+            
+            // Soil type multipliers
+            const soilMultipliers = {
+                sandy: 1.2,  // Sandy soil needs more water
+                loamy: 1.0,  // Loamy soil is ideal
+                clay: 0.8    // Clay soil retains more water
+            };
+            
+            // Season multipliers
+            const seasonMultipliers = {
+                summer: 1.3,  // More water in summer
+                winter: 0.8,  // Less water in winter
+                rainy: 0.7    // Even less in rainy season
+            };
+            
+            // Calculate base water need
+            let waterNeed = cropWaterNeeds[cropType] * fieldArea * soilMultipliers[soilType] * seasonMultipliers[season];
+            
+            // Adjust for rainfall (1mm rain = 10,000 liters per hectare ≈ 4047 liters per acre)
+            // Simplified: 1mm rain ≈ 4 liters per square meter ≈ 16,000 liters per acre
+            waterNeed = Math.max(0, waterNeed - (rainfall * 16000 * fieldArea / 7)); // Divide by 7 for weekly average
+            
+            // Update the result
+            waterResult.textContent = `${waterNeed.toFixed(0)}`;
+            
+            // Update unit text
+            resultUnit.textContent = fieldArea > 1 ? `लीटर पानी प्रतिदिन (${fieldArea} एकड़ के लिए)` : 'लीटर पानी प्रतिदिन';
+            
+            // Provide recommendation in Hindi
+            let recommendation = "";
+            if (waterNeed > 0) {
+                recommendation = `आपके ${fieldArea} एकड़ ${getCropNameHindi(cropType)} के खेत को आज लगभग <strong>${waterNeed.toFixed(0)} लीटर</strong> सिंचाई के पानी की आवश्यकता है।`;
+                
+                if (rainfall > 0) {
+                    recommendation += ` इसमें पिछले सप्ताह ${rainfall} मिमी वर्षा को ध्यान में रखा गया है।`;
+                }
+                
+                recommendation += ` ${getSeasonAdvice(season)}`;
+            } else {
+                recommendation = "आज सिंचाई की आवश्यकता नहीं है। पिछली वर्षा ने आपकी फसलों के लिए पर्याप्त पानी प्रदान किया है।";
+            }
+            
+            resultDetails.innerHTML = recommendation;
+        });
 
-      <div>
-        <label class="block font-semibold mb-1">खेत का क्षेत्रफल (वर्ग मीटर):</label>
-        <input type="number" id="area" class="w-full p-2 border rounded" required min="1">
-      </div>
+        // Helper function to get crop names in Hindi
+        function getCropNameHindi(cropType) {
+            const cropNames = {
+                wheat: "गेहूं",
+                rice: "धान",
+                corn: "मक्का",
+                sugarcane: "गन्ना",
+                cotton: "कपास",
+                vegetables: "सब्जियों",
+                pulses: "दलहन",
+                oilseeds: "तिलहन"
+            };
+            return cropNames[cropType] || cropType;
+        }
+        
+        // Helper function to get season-specific advice
+        function getSeasonAdvice(season) {
+            const advice = {
+                summer: "गर्मी के मौसम में पानी का वाष्पीकरण अधिक होता है, इसलिए सिंचाई सुबह या शाम के समय करें।",
+                winter: "सर्दी के मौसम में पानी का वाष्पीकरण कम होता है, इसलिए सिंचाई की आवश्यकता कम होती है।",
+                rainy: "बरसात के मौसम में वर्षा के कारण सिंचाई की आवश्यकता कम हो जाती है।"
+            };
+            return advice[season] || "";
+        }
 
-      <div>
-        <label class="block font-semibold mb-1">फसल का प्रकार:</label>
-        <select id="crop" class="w-full p-2 border rounded">
-          <option value="4">धान (4 लीटर/म²)</option>
-          <option value="2.5">गेहूं (2.5 लीटर/म²)</option>
-          <option value="1.5">चना (1.5 लीटर/म²)</option>
-          <option value="3">मक्का (3 लीटर/म²)</option>
-          <option value="2">सब्जियाँ (2 लीटर/म²)</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block font-semibold mb-1">मौसम:</label>
-        <select id="season" class="w-full p-2 border rounded">
-          <option value="1.2">गर्मी</option>
-          <option value="0.8">सर्दी</option>
-          <option value="0.6">मानसून</option>
-        </select>
-      </div>
-
-      <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
-        गणना करें
-      </button>
-    </form>
-
-    <!-- RESULT Section -->
-    <div id="result" class="mt-6 text-xl font-bold text-green-700 hidden bg-green-100 p-4 rounded"></div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-blue-800 text-white p-4 text-center mt-10">
-    © 2025 कृषि जल सेवा | सभी अधिकार सुरक्षित
-  </footer>
-
-  <!-- JavaScript Logic -->
-  <script>
-    document.getElementById('waterForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      const area = parseFloat(document.getElementById('area').value);
-      const crop = parseFloat(document.getElementById('crop').value);
-      const season = parseFloat(document.getElementById('season').value);
-
-      if (isNaN(area) || isNaN(crop) || isNaN(season)) {
-        document.getElementById('result').textContent = 'कृपया सभी फ़ील्ड सही से भरें।';
-        document.getElementById('result').classList.remove('hidden');
-        return;
-      }
-
-      const totalWater = area * crop * season;
-
-      document.getElementById('result').textContent =
-        आपके खेत के लिए प्रतिदिन लगभग ${totalWater.toFixed(2)} लीटर पानी की आवश्यकता है।;
-
-      document.getElementById('result').classList.remove('hidden');
-    });
-  </script>
+        // Calculate on page load with default values
+        window.addEventListener('DOMContentLoaded', function() {
+            calculateBtn.click();
+        });
+    </script>
 </body>
 </html>
